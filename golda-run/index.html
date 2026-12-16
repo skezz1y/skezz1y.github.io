@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#12233d"><meta name="robots" content="noindex,nofollow">
+<title>Голда! Погоня до бани</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='53' font-size='51'%3E🪙%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="loading">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 4Q5 1 8 3L21 10Q24 12 21 14L8 21Q5 23 5 20Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><rect x="4" y="3" width="6" height="18" rx="2"/><rect x="14" y="3" width="6" height="18" rx="2"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><path d="M16 8Q20 12 16 16M19 4Q27 12 19 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z"/><path d="M16 9L22 15M16 15L22 9" stroke="currentColor" stroke-width="2.5"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="retry" viewBox="0 0 24 24"><path d="M5 10A8 8 0 1 1 6 18M4 4V11H11" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="megaphone" viewBox="0 0 24 24"><path d="M2 9H7L17 4V19L7 14H2ZM5 14L7 21H11L9 14M20 8Q25 12 20 16Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3H18V9Q18 14 13.5 15V19H17V22H7V19H10.5V15Q6 14 6 9Z"/><path d="M7 5H2Q2 12 8 12M17 5H22Q22 12 16 12" stroke="currentColor" stroke-width="2" fill="none"/></symbol></defs></svg>
+<div id="sauna"><div></div></div>
+<canvas id="world" aria-label="Героиня убегает по лестнице от деревянного преследователя"></canvas>
+<div id="shade"></div>
+<div id="gate"><div id="plank1"></div><div id="plank2"></div><strong>БАНЯ</strong></div>
+<div id="fx"></div>
+<header>
+ <div id="best" class="pill"><svg><use href="#cup"/></svg><span>РЕКОРД <b id="record">0</b></span></div>
+ <div id="count" class="pill"><i class="coin">★</i><b id="total">0</b></div>
+ <div id="track"><span id="metres">0 / 40 м</span><div><i id="bar"></i></div></div>
+ <div class="tools"><button id="sound" class="round" aria-label="Звук"><svg><use href="#volume"/></svg></button><button id="screen" class="round" aria-label="Во весь экран"><svg><use href="#full"/></svg></button><button id="stop" class="round" aria-label="Пауза"><svg><use href="#pause"/></svg></button></div>
+</header>
+<section id="splash">
+ <svg class="logo" role="img" aria-label="Голда!" viewBox="0 0 680 204">
+  <defs>
+   <linearGradient id="gold" x2="0" y2="100%"><stop stop-color="#fffab4"/><stop offset=".27" stop-color="#ffe960"/><stop offset=".55" stop-color="#ffd119"/><stop offset="1" stop-color="#ffa313"/></linearGradient>
+   <path id="letters" fill-rule="evenodd" d="M4 0H82V31H41V120H4Z M125 -2Q173 -2 173 58Q173 122 125 122Q77 122 77 58Q77 -2 125 -2M125 27Q114 27 114 60Q114 93 125 93Q136 93 136 60Q136 27 125 27 M194 0H276V120H240V31H226L223 80Q221 122 176 122V89Q188 88 189 74Z M301 0H384V89H395V135H365V120H315V135H284V89H293Q300 63 301 0M332 30L326 89H348V30Z M422 0H471L496 120H459L456 101H434L431 120H396Z M445 25L438 75H452Z M503 0H544L535 76H507Z M520 83A19 19 0 1 0 520 121A19 19 0 1 0 520 83"/>
+  </defs>
+  <g transform="translate(82 34) skewX(-10) rotate(-3 270 64)" stroke-linejoin="round">
+   <path d="M-58 37H22V61ZM-71 79H8V93ZM497 65L608 35L540 82ZM541 96L598 98L545 112Z" fill="#ffca17" stroke="#142345" stroke-width="6"/>
+   <use href="#letters" transform="translate(2 12)" stroke="#101c37" stroke-width="24" fill="#101c37"/>
+   <use href="#letters" stroke="#101c37" stroke-width="21" fill="#101c37"/>
+   <use href="#letters" transform="translate(0 7)" stroke="#ca5408" stroke-width="7" fill="#ca5408"/>
+   <use href="#letters" stroke="#fff9cd" stroke-width="5" fill="url(#gold)"/>
+   <path d="M-21 -12L-16 5L2 10L-16 15L-21 34L-26 15L-43 10L-26 5ZM574 -9L580 8L596 13L580 18L574 35L569 18L552 13L569 8Z" fill="#fffde5" stroke="#ffb400" stroke-width="4"/>
+  </g>
+ </svg>
+ <div id="launch"><p>До бани <b>40 м</b></p><button id="start" class="main"><svg><use href="#play"/></svg>БЕЖАТЬ</button>
+ <div class="hint"><span class="keys">← → &nbsp; Бег &nbsp; · &nbsp; Пробел &nbsp; Голда!</span><span class="touch">Джойстик — бег &nbsp; · &nbsp; Голда — рывок</span></div></div>
+</section>
+<div id="controls">
+ <div id="stick" role="group" aria-label="Джойстик"><i>‹</i><i>›</i><div id="knob"></div></div>
+ <button id="shout"><svg><use href="#megaphone"/></svg>ГОЛДА!</button>
+ <div id="gap"><span id="danger">Отрыв</span><div><i id="safe"></i></div></div>
+</div>
+<div id="result"><h1 id="title"></h1><div id="actions"><p id="stats"></p><button id="again" class="main"><svg><use href="#retry"/></svg><span>НАЧАТЬ ЗАНОВО</span></button><button id="home">В меню</button></div></div>
+<div id="loading"><i class="coin">★</i><span>Загружаем лестницу…</span></div>
+<script src="engine.js"></script><script src="game.js"></script>
+</body></html>
