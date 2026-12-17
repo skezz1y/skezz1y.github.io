@@ -1,6 +1,6 @@
 "use strict";
 async function makeScene(canvas) {
- const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:false});
+ const gl=canvas.getContext('webgl2',{alpha:false,antialias:true});
  if(!gl)throw Error('Для игры нужен WebGL 2. Включи аппаратное ускорение в браузере.');
  const vs=`#version 300 es
  precision highp float;
@@ -13,6 +13,7 @@ async function makeScene(canvas) {
  layout(location=6) in float jaw;
  uniform sampler2D bones;
  uniform vec4 rig;
+ uniform bool backdrop;
  uniform vec4 offset;
  uniform vec4 eye;
  uniform vec4 look;
@@ -22,6 +23,14 @@ async function makeScene(canvas) {
   return mat4(texelFetch(bones,ivec2(0,i),0),texelFetch(bones,ivec2(1,i),0),texelFetch(bones,ivec2(2,i),0),texelFetch(bones,ivec2(3,i),0));
  }
  void main(){
+  if(backdrop){
+   vec2 st=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));
+   gl_Position=vec4(2.*st-1.,0.,1.);
+   V=vec2(st.x,1.-st.y);
+   mode=-1;
+   P=vec3(0.);N=vec3(0.,0.,1.);C=vec3(1.);
+   return;
+  }
   vec3 q=p; q.y+=jaw*rig.z;vec3 nn=n;
   if(rig.x>0.){
    int a=int(rig.y);
@@ -39,11 +48,23 @@ async function makeScene(canvas) {
  }`;
  const fs=`#version 300 es
  precision highp float;
- uniform sampler2D atlas;
+ uniform sampler2D atlas,sauna;
+ uniform float aspect;
  uniform vec4 eye,people;
  uniform float boost,day;
  in vec3 P,N,C;in vec2 V;flat in int mode;out vec4 frag;
  void main(){
+ if(mode==-1){
+  // Keep the full room in the centre, with soft edges on wide screens.
+  vec2 uv=vec2((V.x-.5)*aspect+.5,V.y);
+  float edge=smoothstep(.43,.56,abs(uv.x-.5));
+  vec2 wide=vec2(V.x,.5+(V.y-.5)/max(aspect,1.));
+  vec3 walls=textureLod(sauna,wide,4.6).rgb*vec3(.75,.70,.65);
+  vec3 room=texture(sauna,uv).rgb;
+  vec3 lit=mix(room,walls,edge);
+  frag=vec4(lit*vec3(1.055,1.,.945),1.);
+  return;
+ }
  vec3 n=normalize(N),e=normalize(eye.xyz-P),c=C;
  float side=dot(n,normalize(vec3(-.75,.65,.38)));
  float key=smoothstep(-.4,.85,side);
@@ -103,10 +124,18 @@ async function makeScene(canvas) {
  gl.linkProgram(program);
  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  gl.useProgram(program);
- const loc=Object.fromEntries('eye look offset rig bones atlas day people boost'.split(' ').map(k=>[k,gl.getUniformLocation(program,k)]));
+ const loc=Object.fromEntries('eye look offset rig bones atlas day people boost backdrop sauna aspect'.split(' ').map(k=>[k,gl.getUniformLocation(program,k)]));
  gl.uniform1i(loc.bones,1);gl.uniform1i(loc.atlas,0);
+ const bath=new Image();bath.src=asset("sauna.png");
  const photo=new Image();photo.src=asset("atlas.webp");
- const [groups,bytes]=await Promise.all([fetch(asset("scene.json")).then(x=>x.json()),fetch(asset('scene.dat')).then(x=>new Response(x.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),photo.decode()]);
+ const [groups,bytes]=await Promise.all([fetch(asset("scene.json")).then(x=>x.json()),fetch(asset('scene.dat')).then(x=>new Response(x.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),photo.decode(),bath.decode()]);
+ gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bath);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.generateMipmap(gl.TEXTURE_2D);
+ gl.uniform1i(loc.sauna,2);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,photo);
  gl.generateMipmap(gl.TEXTURE_2D);
@@ -149,10 +178,15 @@ async function makeScene(canvas) {
    canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);gl.viewport(0,0,canvas.width,canvas.height);
   }
   const win=s.mode==='win'||s.mode==='entry'&&s.entry>=.51,portrait=aspect<.9,menu=s.mode==='menu',gap=s.gap;
-  gl.clearColor(.75,.86,.92,win?0:1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.clearColor(.75,.86,.92,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.uniform1f(loc.boost,!win && s.boost>0?.97:0);
   gl.uniform1f(loc.day,s.distance*.8416);
   if(win){
+   // Draw an opaque background directly into the scene before the dancer.
+   gl.bindVertexArray(null);gl.disable(gl.DEPTH_TEST);
+   gl.uniform1f(loc.aspect,aspect);gl.uniform1i(loc.backdrop,1);
+   gl.drawArrays(gl.TRIANGLES,0,3);
+   gl.uniform1i(loc.backdrop,0);gl.enable(gl.DEPTH_TEST);
    const a=s.dance;
    if(s.mode==='entry'){
     const u=min(1,max(0,(s.entry-.78)/1.47)),z=(1-u)*-3.25;

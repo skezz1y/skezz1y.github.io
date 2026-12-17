@@ -6,7 +6,7 @@ let render,audio,muted=false,record=0,loop,gesture=null,stickX=0,stickY=0,lastSh
 const sounds={},keys=new Set();
 try{record=Number(localStorage.getItem('golda-best'))||0;muted=localStorage.getItem('golda-muted')==='1'}catch{}
 $('record').textContent=record;
-$('sauna').style.backgroundImage='url("'+asset('sauna.png')+'")';
+
 function unlock(){
  if(!audio && (window.AudioContext||window.webkitAudioContext)){
   audio=new (window.AudioContext||window.webkitAudioContext)();
@@ -142,8 +142,8 @@ function step(dt,t){
  }
  if(s.mode==='entry'){
   s.entry+=dt;
-  if(s.entry>.51)document.body.classList.add('inside');
-  if(s.entry>2.25){document.body.classList.remove('inside');result('win')}
+
+  if(s.entry>2.25)result('win');
   return;
  }
  if(s.mode==='win'){

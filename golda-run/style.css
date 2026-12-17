@@ -4,8 +4,8 @@ body{margin:0;overflow:hidden;background:#112442;font:900 16px/1.1 'Arial Black'
 button{color:inherit;font:inherit;border:0;cursor:pointer;background:none;padding:0;transition:scale .14s,filter .14s}
 button:hover{filter:brightness(1.09)}button:active{scale:.93}button:focus-visible{outline:3px solid white;outline-offset:5px}
 svg{width:1.55em;height:1.55em;fill:currentColor;display:block;flex-shrink:0}
-canvas,#shade,section,#result,#loading,#fx,#gate,#sauna{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#sauna,#splash,#controls,#result,#loading,#count,#track,#stop,#gate,.touch,[data-state=play] #best,[data-state=play] #screen,[data-state=loading] header{display:none}
+canvas,#shade,section,#result,#loading,#fx,#gate{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#splash,#controls,#result,#loading,#count,#track,#stop,#gate,.touch,[data-state=play] #best,[data-state=play] #screen,[data-state=loading] header{display:none}
 #shade{background:linear-gradient(180deg,#0c253126,transparent 32%,transparent 63%,#0b193484 100%);box-shadow:inset 0 0 14vmin #081b3726}
 [data-state=play] #shade{background:linear-gradient(#13234235,transparent 17%,transparent 82%,#13234270)}
 header{position:absolute;top:var(--top);left:max(var(--pad),env(safe-area-inset-left));right:max(var(--pad),env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
@@ -19,7 +19,7 @@ header button,#splash button,#result button{pointer-events:auto}
 .pill svg{color:#ffcb17;font-size:1.13em}
 .pill b{color:#fff;font-size:1.25em;margin-left:.23em}
 .coin{border-radius:50%;width:1.7em;height:1.7em;background:#ffdd2e;border:.17em solid #ffb31d;color:#dc7504;box-shadow:inset 0 0 0 2px #fff278,0 2px 0 #a5530b}
-[data-state=menu] #splash,[data-state=play] #controls,[data-state=play] #track,[data-state=win] #sauna,[data-state=win] #result,[data-state=lost] #result,[data-state=paused] #result{display:block}
+[data-state=menu] #splash,[data-state=play] #controls,[data-state=play] #track,[data-state=win] #result,[data-state=lost] #result,[data-state=paused] #result{display:block}
 [data-state=play] #count,[data-state=play] #stop,[data-state=loading] #loading{display:flex}
 .logo{position:absolute;left:50%;translate:-50% 0;top:2.4%;width:min(67vh,53vw);height:auto;filter:drop-shadow(0 6px 6px #15244543);animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(4%) rotate(1deg)}}
@@ -42,9 +42,9 @@ p{font-size:clamp(17px,2.6vh,28px);font-weight:900}p b{color:#ffec79}
 #shout{right:max(var(--pad),env(safe-area-inset-right));width:clamp(104px,19vmin,170px);background:radial-gradient(ellipse at 42% 25%,#fff98a,#ffce13 65%,#ec8a00 68%);box-shadow:0 5px 0 var(--ink),0 0 0 3px #fff9,inset 0 3px 0 #fffabd;color:var(--ink);border:4px solid var(--ink);flex-direction:column;gap:.13em;font-weight:1000;font-size:clamp(17px,3vmin,28px);font-style:italic}
 #shout svg{font-size:1.22em;transform:rotate(-15deg)}
 #shout.cool{background:conic-gradient(#ffcf17 var(--p),#bec9d3 0)}
-#sauna{background:#563515 center/cover}
-#sauna div{width:100%;height:100%;backdrop-filter:blur(16px);background:center/auto 100% no-repeat;background-image:inherit;box-shadow:inset 0 0 24vmin #42180061}
-#sauna:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 80%,#fff4,transparent 55%),radial-gradient(ellipse at 88% 55%,#fff3,transparent 55%);animation:bob 4s infinite}
+
+
+
 #title{position:absolute;top:9%;width:100%;font-size:min(14vh,18vw);color:#ffd326;font-weight:1000;font-style:italic;letter-spacing:-.065em;-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;transform:rotate(-4deg);text-shadow:0 .06em #e87400,0 .11em var(--ink)}
 #again{font-size:clamp(19px,3vh,30px)}
 [data-state=lost] #shade,[data-state=paused] #shade{background:#10203988;backdrop-filter:blur(4px)}
@@ -64,4 +64,4 @@ body:not([data-state=win]) #actions{bottom:22%}
 @media(max-aspect-ratio:9/10){.logo{top:14%;width:85vw}#launch{bottom:max(7vh,var(--bottom))}#title{top:15%}#track{width:33vw;left:46%}.tools{gap:6px}#actions{bottom:6vh}#track i{height:7px}}
 @media(max-height:550px){.logo{width:54vh}.main{height:47px;font-size:20px;min-width:192px;border-radius:17px;border-width:3px}#launch,#actions{gap:8px}#launch p,#stats{font-size:15px}.hint,#home{font-size:12px}#stick,#shout{width:96px}#again{font-size:16px}#track div,#gap div{margin-top:3px}#launch,#actions{bottom:10px}#title{top:4%}}
 
-body.inside #sauna{display:block}#gate div,#gate strong{animation-fill-mode:both}[data-state=entry] header{display:none}[data-state=win] #title{top:6.5%}@media(max-aspect-ratio:9/10){[data-state=win] #title{top:15%}}[hidden]{display:none!important}
+#gate div,#gate strong{animation-fill-mode:both}[data-state=entry] header{display:none}[data-state=win] #title{top:6.5%}@media(max-aspect-ratio:9/10){[data-state=win] #title{top:15%}}[hidden]{display:none!important}
