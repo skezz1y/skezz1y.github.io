@@ -65,3 +65,7 @@ body:not([data-state=win]) #actions{bottom:22%}
 @media(max-height:550px){.logo{width:54vh}.main{height:47px;font-size:20px;min-width:192px;border-radius:17px;border-width:3px}#launch,#actions{gap:8px}#launch p,#stats{font-size:15px}.hint,#home{font-size:12px}#stick,#shout{width:96px}#again{font-size:16px}#track div,#gap div{margin-top:3px}#launch,#actions{bottom:10px}#title{top:4%}}
 
 #gate div,#gate strong{animation-fill-mode:both}[data-state=entry] header{display:none}[data-state=win] #title{top:6.5%}@media(max-aspect-ratio:9/10){[data-state=win] #title{top:15%}}[hidden]{display:none!important}
+
+#sound.quiet{color:#ffdc60;border-color:#ffdc60;position:relative}
+[data-state=menu] #sound.quiet:after{content:'Включить звук';position:absolute;top:calc(100% + 10px);right:0;white-space:nowrap;font:bold 13px Arial;color:#14233d;background:#ffda3d;border:2px solid #14233d;border-radius:12px;padding:5px 9px}
+@media(min-aspect-ratio:9/10) and (max-width:920px){[data-state=menu] #sound.quiet:after{right:-70%}}
